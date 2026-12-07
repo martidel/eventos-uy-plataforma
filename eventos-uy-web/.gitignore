@@ -1,0 +1,20 @@
+# Salida de Maven
+target/
+
+# Clases sueltas
+*.class
+
+# Logs
+*.log
+
+# Tomcat local: cada uno lo tiene donde quiere, no viaja en el repositorio
+tools/
+
+# IntelliJ
+.idea/
+*.iml
+
+# OJO: lib/ NO se ignora.
+# Ahi vive el JAR del Servidor Central y su ficha de dependencias, que son
+# parte de este repositorio: sin ellos el sitio no compila. Los actualiza el
+# script publicar-logica.ps1 del repositorio de la logica.

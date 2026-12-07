@@ -1,0 +1,71 @@
+/* ============================================================
+   eventos.uy - sitio para celular (letra, 7.3).
+   Los colores, las fuentes y las tarjetas salen de custom.css; aca solo
+   esta lo propio de las pantallas del celular.
+   ============================================================ */
+
+.ev-mbody { min-height: 100vh; }
+
+/* ---------- Barra con el menu (7.3.2) ---------- */
+/* Clara, como el cabezal del sitio de escritorio (.ev-header): fondo crema y una linea abajo. */
+.ev-mbar { position: sticky; top: 0; z-index: 1030; background: var(--ev-bg); color: var(--ev-ink); border-bottom: 1px solid var(--ev-border); }
+/* Bootstrap le saca el margen lateral a .navbar: sin esto el logo y el boton quedan pegados al borde. */
+.ev-mbar .navbar { padding: 12px 16px; }
+.ev-mbar .ev-brand { font-size: 1.35rem; }
+.ev-mbar-btn { background: transparent; color: var(--ev-ink); border: 1px solid var(--ev-border); border-radius: 4px; padding: 5px 8px; line-height: 0; }
+.ev-mbar-btn:hover { border-color: var(--ev-ink); }
+.ev-mbar-btn:focus-visible { outline: 2px solid var(--ev-accent); outline-offset: 2px; }
+.ev-mmenu { padding-top: 14px; }
+.ev-muser { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid var(--ev-border); }
+.ev-muser strong { display: block; font-size: 1.05rem; }
+.ev-muser small { display: block; font-family: var(--ev-mono); font-size: .7rem; color: var(--ev-muted); }
+.ev-mava { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 50%; background: var(--ev-accent); color: var(--ev-accent-ink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; }
+.ev-mmenu .nav-link { color: var(--ev-ink); font-size: 1.05rem; padding: 12px 0 12px 12px; border-left: 3px solid transparent; background: none; border-top: 0; border-right: 0; border-bottom: 0; width: 100%; text-align: left; }
+.ev-mmenu .nav-link:hover, .ev-mmenu .nav-link:focus { color: var(--ev-accent); }
+.ev-mmenu .nav-link.active { color: var(--ev-ink); font-weight: 700; border-left-color: var(--ev-accent); }
+.ev-mmenu form { margin: 0; }
+
+.ev-mmain { padding-top: 18px; padding-bottom: 40px; }
+
+/* ---------- Inicio de sesion (7.3.1) ---------- */
+.ev-mlogin { max-width: 420px; margin: 0 auto; padding: 56px 20px 32px; }
+.ev-mlogo { width: 72px; height: 72px; border-radius: 18px; background: var(--ev-accent); color: var(--ev-accent-ink); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.ev-mlogin .ev-brand { display: block; text-align: center; font-size: 2.1rem; margin: 0; }
+.ev-msub { text-align: center; color: var(--ev-muted); margin: 4px 0 28px; }
+.ev-mlogin .ev-form { max-width: none; }
+.ev-mlogin .btn-accent { width: 100%; font-weight: 600; }
+.ev-mcancel { display: block; width: 100%; margin-top: 6px; color: var(--ev-muted); text-decoration: none; }
+.ev-mnota { text-align: center; color: var(--ev-muted); font-size: .85rem; margin: 22px 0 0; }
+.ev-mprueba { margin-top: 18px; font-size: .85rem; color: var(--ev-muted); }
+.ev-mprueba summary { cursor: pointer; text-align: center; font-family: var(--ev-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.ev-mprueba ul { margin: 10px 0 0; padding-left: 1.2rem; }
+
+/* ---------- Tarjetas de eventos (7.3.3) ---------- */
+.ev-mgrid .ev-card { text-decoration: none; color: inherit; }
+.ev-mgrid .ev-poster { aspect-ratio: 4/3; padding: 10px; }
+.ev-mcardname { display: block; padding: 10px 12px 12px; font-weight: 700; line-height: 1.2; }
+
+/* ---------- Ediciones de un evento y detalle (7.3.3) ---------- */
+.ev-mtitle { font-weight: 800; letter-spacing: -.02em; font-size: 1.7rem; margin: 6px 0 12px; }
+.ev-mitem { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--ev-border); border-radius: 6px; background: #fff; text-decoration: none; color: inherit; }
+.ev-mitem--mia { border-color: var(--ev-ink); }
+.ev-mchevron { margin-left: auto; font-size: 1.6rem; line-height: 1; color: var(--ev-muted); }
+.ev-mitem .ev-hit-body .ev-rowmeta { white-space: normal; }
+/* La imagen va como una franja: entera tapaba los datos de la edicion. */
+.ev-mimg { width: 100%; height: 170px; object-fit: cover; border-radius: 4px; }
+.ev-mdatos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
+.ev-mdatos dt { font-family: var(--ev-mono); font-size: .66rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ev-muted); font-weight: 400; }
+.ev-mdatos dd { margin: 2px 0 0; }
+.ev-mmio { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 6px; background: var(--ev-poster-paper-bg); text-decoration: none; color: inherit; }
+.ev-mmio small { display: block; font-family: var(--ev-mono); font-size: .68rem; color: var(--ev-muted); margin-top: 2px; }
+
+/* ---------- Mis registros y registrar asistencia (6.3, figura 3c) ---------- */
+.ev-mreg { border: 1px solid var(--ev-border); border-radius: 6px; background: #fff; padding: 14px; margin-bottom: 14px; }
+.ev-mreg-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.ev-mreg-cab a.ev-rowname { color: inherit; text-decoration: none; }
+.ev-mfilas { margin: 0; }
+.ev-mfilas > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--ev-border); }
+.ev-mfilas > div:last-child { border-bottom: 0; }
+.ev-mfilas dt { font-weight: 400; color: var(--ev-muted); }
+.ev-mfilas dd { margin: 0; text-align: right; }
+.ev-mconfirmar { margin-top: 12px; padding: 12px; border-radius: 6px; background: var(--ev-poster-paper-bg); }

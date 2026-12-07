@@ -1,0 +1,919 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.5 git-revision#c828e2e. --><xs:schema xmlns:tns="http://servicios/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://servicios/">
+
+<xs:element name="ReglaNegocioException" type="tns:ReglaNegocioException"/>
+
+<xs:element name="altaEdicion" type="tns:altaEdicion"/>
+
+<xs:element name="altaEdicionResponse" type="tns:altaEdicionResponse"/>
+
+<xs:element name="altaEvento" type="tns:altaEvento"/>
+
+<xs:element name="altaEventoResponse" type="tns:altaEventoResponse"/>
+
+<xs:element name="altaInstitucion" type="tns:altaInstitucion"/>
+
+<xs:element name="altaInstitucionResponse" type="tns:altaInstitucionResponse"/>
+
+<xs:element name="altaPatrocinio" type="tns:altaPatrocinio"/>
+
+<xs:element name="altaPatrocinioResponse" type="tns:altaPatrocinioResponse"/>
+
+<xs:element name="altaRegistro" type="tns:altaRegistro"/>
+
+<xs:element name="altaRegistroResponse" type="tns:altaRegistroResponse"/>
+
+<xs:element name="altaTipoRegistro" type="tns:altaTipoRegistro"/>
+
+<xs:element name="altaTipoRegistroResponse" type="tns:altaTipoRegistroResponse"/>
+
+<xs:element name="altaUsuario" type="tns:altaUsuario"/>
+
+<xs:element name="altaUsuarioResponse" type="tns:altaUsuarioResponse"/>
+
+<xs:element name="archivarEdicion" type="tns:archivarEdicion"/>
+
+<xs:element name="archivarEdicionResponse" type="tns:archivarEdicionResponse"/>
+
+<xs:element name="buscarEdiciones" type="tns:buscarEdiciones"/>
+
+<xs:element name="buscarEdicionesResponse" type="tns:buscarEdicionesResponse"/>
+
+<xs:element name="buscarEventos" type="tns:buscarEventos"/>
+
+<xs:element name="buscarEventosResponse" type="tns:buscarEventosResponse"/>
+
+<xs:element name="consultarEdicion" type="tns:consultarEdicion"/>
+
+<xs:element name="consultarEdicionResponse" type="tns:consultarEdicionResponse"/>
+
+<xs:element name="consultarEvento" type="tns:consultarEvento"/>
+
+<xs:element name="consultarEventoResponse" type="tns:consultarEventoResponse"/>
+
+<xs:element name="consultarInstitucion" type="tns:consultarInstitucion"/>
+
+<xs:element name="consultarInstitucionResponse" type="tns:consultarInstitucionResponse"/>
+
+<xs:element name="consultarPatrocinio" type="tns:consultarPatrocinio"/>
+
+<xs:element name="consultarPatrocinioResponse" type="tns:consultarPatrocinioResponse"/>
+
+<xs:element name="consultarRegistro" type="tns:consultarRegistro"/>
+
+<xs:element name="consultarRegistroResponse" type="tns:consultarRegistroResponse"/>
+
+<xs:element name="consultarTipoRegistro" type="tns:consultarTipoRegistro"/>
+
+<xs:element name="consultarTipoRegistroResponse" type="tns:consultarTipoRegistroResponse"/>
+
+<xs:element name="consultarUsuario" type="tns:consultarUsuario"/>
+
+<xs:element name="consultarUsuarioResponse" type="tns:consultarUsuarioResponse"/>
+
+<xs:element name="dejarDeSeguirUsuario" type="tns:dejarDeSeguirUsuario"/>
+
+<xs:element name="dejarDeSeguirUsuarioResponse" type="tns:dejarDeSeguirUsuarioResponse"/>
+
+<xs:element name="existeCorreo" type="tns:existeCorreo"/>
+
+<xs:element name="existeCorreoResponse" type="tns:existeCorreoResponse"/>
+
+<xs:element name="existeNickname" type="tns:existeNickname"/>
+
+<xs:element name="existeNicknameResponse" type="tns:existeNicknameResponse"/>
+
+<xs:element name="finalizarEvento" type="tns:finalizarEvento"/>
+
+<xs:element name="finalizarEventoResponse" type="tns:finalizarEventoResponse"/>
+
+<xs:element name="iniciarSesion" type="tns:iniciarSesion"/>
+
+<xs:element name="iniciarSesionResponse" type="tns:iniciarSesionResponse"/>
+
+<xs:element name="listarCategorias" type="tns:listarCategorias"/>
+
+<xs:element name="listarCategoriasResponse" type="tns:listarCategoriasResponse"/>
+
+<xs:element name="listarEdicionesAceptadas" type="tns:listarEdicionesAceptadas"/>
+
+<xs:element name="listarEdicionesAceptadasResponse" type="tns:listarEdicionesAceptadasResponse"/>
+
+<xs:element name="listarEdicionesArchivables" type="tns:listarEdicionesArchivables"/>
+
+<xs:element name="listarEdicionesArchivablesResponse" type="tns:listarEdicionesArchivablesResponse"/>
+
+<xs:element name="listarEdicionesDeOrganizador" type="tns:listarEdicionesDeOrganizador"/>
+
+<xs:element name="listarEdicionesDeOrganizadorResponse" type="tns:listarEdicionesDeOrganizadorResponse"/>
+
+<xs:element name="listarEventos" type="tns:listarEventos"/>
+
+<xs:element name="listarEventosFinalizables" type="tns:listarEventosFinalizables"/>
+
+<xs:element name="listarEventosFinalizablesResponse" type="tns:listarEventosFinalizablesResponse"/>
+
+<xs:element name="listarEventosResponse" type="tns:listarEventosResponse"/>
+
+<xs:element name="listarNombresInstituciones" type="tns:listarNombresInstituciones"/>
+
+<xs:element name="listarNombresInstitucionesResponse" type="tns:listarNombresInstitucionesResponse"/>
+
+<xs:element name="listarPatrociniosDeEdicion" type="tns:listarPatrociniosDeEdicion"/>
+
+<xs:element name="listarPatrociniosDeEdicionResponse" type="tns:listarPatrociniosDeEdicionResponse"/>
+
+<xs:element name="listarRegistrosDeAsistente" type="tns:listarRegistrosDeAsistente"/>
+
+<xs:element name="listarRegistrosDeAsistenteResponse" type="tns:listarRegistrosDeAsistenteResponse"/>
+
+<xs:element name="listarRegistrosDeEdicion" type="tns:listarRegistrosDeEdicion"/>
+
+<xs:element name="listarRegistrosDeEdicionResponse" type="tns:listarRegistrosDeEdicionResponse"/>
+
+<xs:element name="listarSeguidores" type="tns:listarSeguidores"/>
+
+<xs:element name="listarSeguidoresResponse" type="tns:listarSeguidoresResponse"/>
+
+<xs:element name="listarSeguidos" type="tns:listarSeguidos"/>
+
+<xs:element name="listarSeguidosResponse" type="tns:listarSeguidosResponse"/>
+
+<xs:element name="listarTiposDeRegistro" type="tns:listarTiposDeRegistro"/>
+
+<xs:element name="listarTiposDeRegistroResponse" type="tns:listarTiposDeRegistroResponse"/>
+
+<xs:element name="listarUsuarios" type="tns:listarUsuarios"/>
+
+<xs:element name="listarUsuariosResponse" type="tns:listarUsuariosResponse"/>
+
+<xs:element name="modificarUsuario" type="tns:modificarUsuario"/>
+
+<xs:element name="modificarUsuarioResponse" type="tns:modificarUsuarioResponse"/>
+
+<xs:element name="obtenerConstanciaAsistencia" type="tns:obtenerConstanciaAsistencia"/>
+
+<xs:element name="obtenerConstanciaAsistenciaResponse" type="tns:obtenerConstanciaAsistenciaResponse"/>
+
+<xs:element name="obtenerImagenEdicion" type="tns:obtenerImagenEdicion"/>
+
+<xs:element name="obtenerImagenEdicionResponse" type="tns:obtenerImagenEdicionResponse"/>
+
+<xs:element name="obtenerImagenEvento" type="tns:obtenerImagenEvento"/>
+
+<xs:element name="obtenerImagenEventoResponse" type="tns:obtenerImagenEventoResponse"/>
+
+<xs:element name="obtenerImagenInstitucion" type="tns:obtenerImagenInstitucion"/>
+
+<xs:element name="obtenerImagenInstitucionResponse" type="tns:obtenerImagenInstitucionResponse"/>
+
+<xs:element name="obtenerImagenUsuario" type="tns:obtenerImagenUsuario"/>
+
+<xs:element name="obtenerImagenUsuarioResponse" type="tns:obtenerImagenUsuarioResponse"/>
+
+<xs:element name="registrarAsistencia" type="tns:registrarAsistencia"/>
+
+<xs:element name="registrarAsistenciaResponse" type="tns:registrarAsistenciaResponse"/>
+
+<xs:element name="registrarVisita" type="tns:registrarVisita"/>
+
+<xs:element name="registrarVisitaResponse" type="tns:registrarVisitaResponse"/>
+
+<xs:element name="seguirUsuario" type="tns:seguirUsuario"/>
+
+<xs:element name="seguirUsuarioResponse" type="tns:seguirUsuarioResponse"/>
+
+<xs:complexType name="DTAsistente">
+<xs:complexContent>
+<xs:extension base="tns:DTUsuario">
+<xs:sequence>
+<xs:element name="apellido" type="xs:string" minOccurs="0"/>
+<xs:element name="fechaNacimiento" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="institucion" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="DTUsuario">
+<xs:sequence>
+<xs:element name="correo" type="xs:string" minOccurs="0"/>
+<xs:element name="fechaAlta" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="tieneImagen" type="xs:boolean"/>
+<xs:element name="tipo" type="tns:tipoUsuario" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTFecha">
+<xs:sequence>
+<xs:element name="anio" type="xs:int"/>
+<xs:element name="dia" type="xs:int"/>
+<xs:element name="mes" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTOrganizador">
+<xs:complexContent>
+<xs:extension base="tns:DTUsuario">
+<xs:sequence>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="sitioWeb" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:extension>
+</xs:complexContent>
+</xs:complexType>
+
+<xs:complexType name="listarEventos">
+<xs:sequence>
+<xs:element name="categoria" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarEventosResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTEvento" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTEvento">
+<xs:sequence>
+<xs:element name="categorias" type="xs:string" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="fechaAlta" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="finalizado" type="xs:boolean"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="sigla" type="xs:string" minOccurs="0"/>
+<xs:element name="tieneImagen" type="xs:boolean"/>
+<xs:element name="visitas" type="xs:long"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="buscarEdiciones">
+<xs:sequence>
+<xs:element name="texto" type="xs:string" minOccurs="0"/>
+<xs:element name="orden" type="tns:ordenBusqueda" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="buscarEdicionesResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTEdicionEvento" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTEdicionEvento">
+<xs:sequence>
+<xs:element name="ciudad" type="xs:string" minOccurs="0"/>
+<xs:element name="estado" type="tns:estadoEdicion" minOccurs="0"/>
+<xs:element name="fechaAlta" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="fechaFin" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="fechaInicio" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEvento" type="xs:string" minOccurs="0"/>
+<xs:element name="pais" type="xs:string" minOccurs="0"/>
+<xs:element name="sigla" type="xs:string" minOccurs="0"/>
+<xs:element name="tieneImagen" type="xs:boolean"/>
+<xs:element name="urlVideo" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarRegistro">
+<xs:sequence>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarRegistroResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTRegistro" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTRegistro">
+<xs:sequence>
+<xs:element name="asistio" type="xs:boolean"/>
+<xs:element name="costo" type="xs:double" minOccurs="0"/>
+<xs:element name="fechaRegistro" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="tipoRegistro" type="xs:string" minOccurs="0"/>
+<xs:element name="usoCodigo" type="xs:boolean"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ReglaNegocioException">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarTipoRegistro">
+<xs:sequence>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreTipo" type="xs:string" minOccurs="0"/>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarTipoRegistroResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTTipoRegistro" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTTipoRegistro">
+<xs:sequence>
+<xs:element name="costo" type="xs:double" minOccurs="0"/>
+<xs:element name="cupo" type="xs:int"/>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="registrarAsistencia">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="registrarAsistenciaResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="obtenerImagenUsuario">
+<xs:sequence>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerImagenUsuarioResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTImagen" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTImagen">
+<xs:sequence>
+<xs:element name="contenido" type="xs:base64Binary" minOccurs="0"/>
+<xs:element name="tipo" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="existeCorreo">
+<xs:sequence>
+<xs:element name="correo" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="existeCorreoResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:boolean"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarRegistrosDeEdicion">
+<xs:sequence>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarRegistrosDeEdicionResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTRegistro" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="seguirUsuario">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="seguirUsuarioResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="altaEvento">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="sigla" type="xs:string" minOccurs="0"/>
+<xs:element name="nombresCategorias" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="imagen" type="tns:DTImagen" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaEventoResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="altaTipoRegistro">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="costo" type="xs:double"/>
+<xs:element name="cupo" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaTipoRegistroResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listarSeguidores">
+<xs:sequence>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarSeguidoresResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTUsuario" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarSeguidos">
+<xs:sequence>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarSeguidosResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTUsuario" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerImagenEvento">
+<xs:sequence>
+<xs:element name="nombreEvento" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerImagenEventoResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTImagen" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarEvento">
+<xs:sequence>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarEventoResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTEvento" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarInstitucion">
+<xs:sequence>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarInstitucionResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTInstitucion" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTInstitucion">
+<xs:sequence>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="sitioWeb" type="xs:string" minOccurs="0"/>
+<xs:element name="tieneImagen" type="xs:boolean"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="finalizarEvento">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEvento" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="finalizarEventoResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="altaPatrocinio">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="datos" type="tns:DTPatrocinio" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTPatrocinio">
+<xs:sequence>
+<xs:element name="cantRegistrosGratis" type="xs:int"/>
+<xs:element name="codigoPatrocinio" type="xs:string" minOccurs="0"/>
+<xs:element name="fecha" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="institucion" type="xs:string" minOccurs="0"/>
+<xs:element name="monto" type="xs:double"/>
+<xs:element name="nivel" type="xs:string" minOccurs="0"/>
+<xs:element name="tipoRegistro" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaPatrocinioResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="altaUsuario">
+<xs:sequence>
+<xs:element name="datos" type="tns:DTUsuario" minOccurs="0"/>
+<xs:element name="tipo" type="tns:tipoUsuario" minOccurs="0"/>
+<xs:element name="password" type="xs:string" minOccurs="0"/>
+<xs:element name="confirmacion" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreInstitucion" type="xs:string" minOccurs="0"/>
+<xs:element name="imagen" type="tns:DTImagen" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaUsuarioResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listarNombresInstituciones">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listarNombresInstitucionesResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarUsuario">
+<xs:sequence>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarUsuarioResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTUsuario" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="modificarUsuario">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="datos" type="tns:DTUsuario" minOccurs="0"/>
+<xs:element name="nuevaPassword" type="xs:string" minOccurs="0"/>
+<xs:element name="confirmacion" type="xs:string" minOccurs="0"/>
+<xs:element name="imagen" type="tns:DTImagen" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="modificarUsuarioResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listarEdicionesArchivables">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarEdicionesArchivablesResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTEdicionEvento" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="iniciarSesion">
+<xs:sequence>
+<xs:element name="identificador" type="xs:string" minOccurs="0"/>
+<xs:element name="password" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="iniciarSesionResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTUsuario" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarTiposDeRegistro">
+<xs:sequence>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarTiposDeRegistroResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTTipoRegistro" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarCategorias">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listarCategoriasResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTCategoria" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTCategoria">
+<xs:sequence>
+<xs:element name="hijas" type="tns:DTCategoria" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerConstanciaAsistencia">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerConstanciaAsistenciaResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:base64Binary" nillable="true" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerImagenEdicion">
+<xs:sequence>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerImagenEdicionResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTImagen" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="existeNickname">
+<xs:sequence>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="existeNicknameResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:boolean"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarPatrocinio">
+<xs:sequence>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreInstitucion" type="xs:string" minOccurs="0"/>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarPatrocinioResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTPatrocinio" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerImagenInstitucion">
+<xs:sequence>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="obtenerImagenInstitucionResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTImagen" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarEdicionesDeOrganizador">
+<xs:sequence>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarEdicionesDeOrganizadorResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTEdicionEvento" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaEdicion">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEvento" type="xs:string" minOccurs="0"/>
+<xs:element name="datos" type="tns:DTEdicionEvento" minOccurs="0"/>
+<xs:element name="imagen" type="tns:DTImagen" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaEdicionResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="buscarEventos">
+<xs:sequence>
+<xs:element name="texto" type="xs:string" minOccurs="0"/>
+<xs:element name="orden" type="tns:ordenBusqueda" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="buscarEventosResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTEvento" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dejarDeSeguirUsuario">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="dejarDeSeguirUsuarioResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="consultarEdicion">
+<xs:sequence>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarEdicionResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTEdicionCompleto" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="DTEdicionCompleto">
+<xs:sequence>
+<xs:element name="ciudad" type="xs:string" minOccurs="0"/>
+<xs:element name="estado" type="tns:estadoEdicion" minOccurs="0"/>
+<xs:element name="fechaAlta" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="fechaFin" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="fechaIni" type="tns:DTFecha" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEvento" type="xs:string" minOccurs="0"/>
+<xs:element name="organizador" type="tns:DTOrganizador" minOccurs="0"/>
+<xs:element name="pais" type="xs:string" minOccurs="0"/>
+<xs:element name="patrocinios" type="tns:DTPatrocinio" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="registros" type="tns:DTRegistro" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="sigla" type="xs:string" minOccurs="0"/>
+<xs:element name="tieneImagen" type="xs:boolean"/>
+<xs:element name="tiposRegistro" type="tns:DTTipoRegistro" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+<xs:element name="urlVideo" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarRegistrosDeAsistente">
+<xs:sequence>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarRegistrosDeAsistenteResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTRegistro" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarEdicionesAceptadas">
+<xs:sequence>
+<xs:element name="nombreEvento" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarEdicionesAceptadasResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTEdicionEvento" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaRegistro">
+<xs:sequence>
+<xs:element name="nickname" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreTipo" type="xs:string" minOccurs="0"/>
+<xs:element name="codigoPatrocinio" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaRegistroResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listarPatrociniosDeEdicion">
+<xs:sequence>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarPatrociniosDeEdicionResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTPatrocinio" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaInstitucion">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nombre" type="xs:string" minOccurs="0"/>
+<xs:element name="descripcion" type="xs:string" minOccurs="0"/>
+<xs:element name="sitioWeb" type="xs:string" minOccurs="0"/>
+<xs:element name="imagen" type="tns:DTImagen" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="altaInstitucionResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="registrarVisita">
+<xs:sequence>
+<xs:element name="nombreEvento" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="registrarVisitaResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listarEventosFinalizables">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listarEventosFinalizablesResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTEvento" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="archivarEdicion">
+<xs:sequence>
+<xs:element name="solicitante" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEdicion" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="archivarEdicionResponse">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listarUsuarios">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listarUsuariosResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:DTUsuario" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:simpleType name="tipoUsuario">
+<xs:restriction base="xs:string">
+<xs:enumeration value="ASISTENTE"/>
+<xs:enumeration value="ORGANIZADOR"/>
+</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="ordenBusqueda">
+<xs:restriction base="xs:string">
+<xs:enumeration value="FECHA_ALTA"/>
+<xs:enumeration value="ALFABETICO_ASC"/>
+<xs:enumeration value="ALFABETICO_DESC"/>
+</xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="estadoEdicion">
+<xs:restriction base="xs:string">
+<xs:enumeration value="INGRESADA"/>
+<xs:enumeration value="ACEPTADA"/>
+<xs:enumeration value="RECHAZADA"/>
+<xs:enumeration value="ARCHIVADA"/>
+</xs:restriction>
+</xs:simpleType>
+</xs:schema>

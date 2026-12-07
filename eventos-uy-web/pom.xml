@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>uy.edu.eventos</groupId>
+    <artifactId>servidor-web</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+    <name>EventosUY - Servidor Web</name>
+    <description>Sitio de eventos.uy: JSP y Servlets, cliente de los servicios web del Servidor Central</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
+        <!-- Misma version de JAX-WS que el Servidor Central. -->
+        <jaxws.version>4.0.5</jaxws.version>
+    </properties>
+
+    <!--
+        Laboratorio 3: el sitio no tiene la logica ni accede a la base. Habla
+        con el Servidor Central solo por servicios web (SOAP), con las clases
+        que genera wsimport en el paquete "servicios" (ver el plugin
+        jaxws-maven-plugin, abajo) y ClienteCentral.
+    -->
+
+    <!--
+        Una sola version de JAXB (la biblioteca que convierte objetos en XML).
+
+        Mientras el sitio tuvo el JAR de la logica, Hibernate traia JAXB 4.0.2 y
+        jaxws-rt trae 4.0.9: con las dos en el WAR, el cliente fallaba al leer
+        un error de negocio del Servidor Central (NoSuchMethodError en
+        XmlFactory). Este BOM fija todo JAXB en la version que pide jaxws-rt
+        4.0.5, para que no vuelva a pasar si alguna biblioteca trae otra.
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.glassfish.jaxb</groupId>
+                <artifactId>jaxb-bom</artifactId>
+                <version>4.0.9</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!--
+            Cliente de servicios web (Jakarta XML Web Services). Tomcat no lo
+            trae: viaja dentro del WAR (WEB-INF/lib) y es el que arma los
+            mensajes SOAP y los manda al Servidor Central.
+        -->
+        <dependency>
+            <groupId>com.sun.xml.ws</groupId>
+            <artifactId>jaxws-rt</artifactId>
+            <version>${jaxws.version}</version>
+        </dependency>
+
+        <!-- API de servlets: la pone Tomcat, por eso "provided" (no va en el WAR) -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.1.0</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- El WAR se llamara eventos-uy.war -->
+        <finalName>eventos-uy</finalName>
+        <plugins>
+            <!--
+                wsimport lee el contrato del Servidor Central (la copia de
+                src/main/resources/wsdl) y genera las clases del cliente en el
+                paquete "servicios": la interfaz Publicador, PublicadorService, una
+                copia de cada DT y ReglaNegocioException_Exception.
+
+                Corre en cada compilacion. Las clases quedan en
+                target/generated-sources/wsimport y NO se editan a mano: si el
+                contrato cambia, se corre scripts/actualizar-wsdl.ps1 y se recompila.
+
+                wsdlLocation hace que el cliente lea el contrato desde el propio
+                WAR y no desde la red. La direccion real del servicio la pone
+                ClienteCentral, leyendola de ~/.eventosUy/web.properties.
+            -->
+            <plugin>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-maven-plugin</artifactId>
+                <version>${jaxws.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>wsimport</goal>
+                        </goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+                            <wsdlFiles>
+                                <wsdlFile>eventosuy.wsdl</wsdlFile>
+                            </wsdlFiles>
+                            <packageName>servicios</packageName>
+                            <wsdlLocation>/wsdl/eventosuy.wsdl</wsdlLocation>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

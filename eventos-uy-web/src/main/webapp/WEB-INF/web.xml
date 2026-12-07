@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>eventos.uy</display-name>
+
+    <!-- Media hora sin actividad y la sesion se cierra sola. -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!--
+        La raiz del sitio abre la cartelera, que sale de la base: index.jsp
+        redirige a /eventos.
+    -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!--
+        Paginas de error de todo el sitio. Reemplazan a los avisos de "no
+        encontrado" que la Parte 1 hacia con JavaScript.
+    -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/jsp/error/404.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/jsp/error/500.jsp</location>
+    </error-page>
+
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/WEB-INF/jsp/error/500.jsp</location>
+    </error-page>
+
+    <!--
+        El Servidor Central no responde (esta apagado, la IP de
+        ~/.eventosUy/web.properties esta mal, o la red no deja pasar): el cliente
+        de servicios web lanza WebServiceException. La letra pide una pagina
+        propia, sin trazas. Se resuelve aca, una sola vez, y no en cada servlet.
+
+        Tomcat elige la regla del tipo MAS parecido al de la excepcion, asi que
+        estas dos le ganan a la de Throwable de arriba.
+    -->
+    <error-page>
+        <exception-type>jakarta.xml.ws.WebServiceException</exception-type>
+        <location>/WEB-INF/jsp/error/sin-central.jsp</location>
+    </error-page>
+
+    <!--
+        SOAPFaultException tambien es una WebServiceException, pero significa
+        otra cosa: el Servidor Central SI respondio, con un error que no es de
+        negocio (por ejemplo, una operacion que todavia dice "pendiente"). Va a
+        la pagina de error comun, para no decir que el servidor no esta.
+    -->
+    <error-page>
+        <exception-type>jakarta.xml.ws.soap.SOAPFaultException</exception-type>
+        <location>/WEB-INF/jsp/error/500.jsp</location>
+    </error-page>
+</web-app>
